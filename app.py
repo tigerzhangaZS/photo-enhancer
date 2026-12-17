@@ -330,6 +330,12 @@ class PortraitApp:
             command=self.batch_process,
         )
         self.batch_btn.pack(side="right", padx=4)
+        target = "en" if i18n.get_lang() == "zh" else "zh"
+        self.language_btn = ttk.Button(
+            toolbar, text="English" if target == "en" else "中文", width=8,
+            command=lambda: self.set_language(target),
+        )
+        self.language_btn.pack(side="right", padx=4)
 
         # ===== 主区域: 左预览 / 右控制面板 =====
         main = tk.Frame(self.root, bg=self.COLORS["bg_main"])
@@ -604,7 +610,7 @@ class PortraitApp:
                              padding=10, style="Section.TLabelframe")
         sec.pack(fill="x", pady=(0, 10), padx=2)
 
-        # 颜色按钮网格 (每行 4 个)
+        columns = 2 if i18n.get_lang() == "en" else 4
         grid = tk.Frame(sec, bg=self.COLORS["bg_panel"])
         grid.pack(fill="x")
 
@@ -620,9 +626,9 @@ class PortraitApp:
                 state="disabled",  # 没打开图片前禁用 (open_file 后启用)
                 command=lambda k=key: self._on_bg_change(k),
             )
-            btn.grid(row=i // 4, column=i % 4, padx=2, pady=2, sticky="ew")
+            btn.grid(row=i // columns, column=i % columns, padx=2, pady=2, sticky="ew")
             self.bg_buttons[key] = btn
-        for c in range(4):
+        for c in range(columns):
             grid.columnconfigure(c, weight=1)
         self._highlight_bg_button("original")
 
