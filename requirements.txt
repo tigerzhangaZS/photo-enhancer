@@ -1,0 +1,13 @@
+# 必需依赖
+Pillow>=10.0
+opencv-python>=4.8
+numpy>=1.24
+
+# 可选: AI 抠图 (更精准的人像分割; 首次使用会下载 ~170MB 模型)
+# 如果不需要 AI 抠图, 可以注释掉下面三行, 程序会自动 fallback 到 GrabCut
+rembg>=2.0
+onnxruntime>=1.16
+pymatting>=1.1     # 启用 alpha matting 后精细边缘 (rembg 启用时必装)
+
+# 可选: 拖拽打开 (没装也不影响启动)
+tkinterdnd2>=0.4

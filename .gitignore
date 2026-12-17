@@ -1,0 +1,29 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.egg-info/
+.venv/
+venv/
+
+# 本地测试/输出
+_test_*.jpg
+_rembg_*.jpg
+_final_*.jpg
+_enhanced/
+_portrait/
+_crop_*.jpg
+*.log
+build/
+dist/
+.env
+.env.*
+
+# IDE
+.vscode/
+.idea/
+*.swp
+
+# OS
+.DS_Store
+Thumbs.db
